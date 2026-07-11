@@ -7,7 +7,7 @@
 ## Complete Directory Tree
 
 ```
-service-audit/
+my-project/
 ├── .claude/                 # Claude development configuration
 │   ├── INDEX.md             # Main entry point
 │   ├── QUICK_START.md       # 5-minute onboarding
@@ -35,19 +35,14 @@ service-audit/
 │   └── index.css            # Imports design-system tokens; global styles
 │
 ├── features/                # Gherkin feature files (BDD/ATDD)
-│   ├── builder/             # VSM builder features
-│   ├── data/                # Data management features
-│   ├── simulation/          # Simulation features
-│   ├── visualization/       # Map display features
+│   ├── {domain}/            # feature files grouped by your app's domains
 │   └── step-definitions/    # Cucumber step definitions
-│       └── helpers/         # Step definition helpers
+│       └── helpers/         # step definition helpers
 │
 ├── tests/                   # Test files
-│   ├── unit/                # Unit tests (Vitest)
-│   │   ├── calculations/    # Calculation tests
-│   │   ├── simulation/      # Simulation tests
-│   │   ├── stores/          # Store tests
-│   │   └── components/      # Component tests
+│   ├── unit/                # Unit tests (Vitest), mirroring the layers
+│   │   ├── core/            # tests for core/ logic
+│   │   └── services/        # tests for services/
 │   └── e2e/                 # End-to-end tests (Playwright)
 │
 ├── public/                  # Static assets
@@ -60,7 +55,7 @@ service-audit/
 ├── vitest.config.js         # Vitest configuration
 ├── playwright.config.js     # Playwright configuration
 ├── cucumber.js              # Cucumber configuration
-├── .eslintrc.json           # ESLint configuration
+├── eslint.config.js           # ESLint configuration
 ├── .prettierrc              # Prettier configuration
 ├── .gitignore               # Git ignore rules
 └── README.md                # User-facing project documentation
@@ -109,15 +104,12 @@ Svelte components, routes, and the entry point. This is the only layer that uses
 
 ## Feature Files (`features/`)
 
-BDD/ATDD test specifications organized by domain:
+BDD/ATDD test specifications, grouped by your app's domains:
 
 | Directory | Contents | Example Files |
 |-----------|----------|---------------|
-| `builder/` | VSM builder features | `add-step.feature`, `edit-step.feature` |
-| `simulation/` | Simulation features | `basic-flow.feature`, `bottleneck-detection.feature` |
-| `visualization/` | Map display features | `display-map.feature`, `metrics-dashboard.feature` |
-| `data/` | Data management | `import-vsm.feature`, `export-vsm.feature` |
-| `step-definitions/` | Cucumber step implementations | `builder.steps.js`, `simulation.steps.js` |
+| `{domain}/` | feature files for a domain | `{capability}.feature` |
+| `step-definitions/` | Cucumber step implementations | `{domain}.steps.js`, `common.steps.js` |
 
 **Feature file naming:**
 - kebab-case (e.g., `add-step.feature`)
@@ -173,7 +165,7 @@ See [../rules/testing.md](../rules/testing.md) for testing guidelines.
 
 | File | Purpose |
 |------|---------|
-| `.eslintrc.json` | ESLint rules (linting) |
+| `eslint.config.js` | ESLint rules (linting) |
 | `.prettierrc` | Prettier rules (formatting) |
 | `.gitignore` | Files to exclude from git |
 
@@ -275,8 +267,7 @@ Use a factory function if the logic needs injected dependencies; use named funct
 ## Related Documentation
 
 - [Architecture Guide](architecture.md) - System design and patterns
-- [Workflows Guide](workflows.md) - Common development procedures
-- [JavaScript Rules](../rules/javascript-react.md) - Code style guidelines (functional programming conventions)
+- [JavaScript & Svelte Rules](../rules/javascript-svelte.md) - Code style guidelines (functional programming conventions)
 - [Skills Directory](../skills/) - Task-specific workflows
 
 ---

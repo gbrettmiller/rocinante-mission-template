@@ -1,93 +1,68 @@
 ---
 name: new-component
-description: Create a new React component following project conventions with PropTypes and test attributes
+description: Create a new Svelte 5 component following project conventions (runes, content layer, design tokens, test ids)
 user-invocable: true
 allowed-tools: Read, Write, Edit, Grep, Glob
 ---
 
-# Skill: Create New Component
+# Skill: Create New Svelte Component
 
-Create a new React component following project conventions.
+Create a new Svelte 5 component that respects the template's five-layer architecture.
 
 ## Usage
 
 ```
-/new-component <ComponentName> [directory]
+/new-component <ComponentName> [subdirectory]
 ```
 
 ## Prerequisites
 
-This should typically be done as part of implementing a feature. Ensure:
-- A feature file exists that requires this component
-- Step definitions reference the component's behavior
+Typically part of implementing a feature. Ensure a Gherkin feature file describes the behavior first (see `rules/atdd-workflow.md`).
 
 ## Steps
 
-1. Create the component file at `src/components/{directory}/{ComponentName}.jsx`
-2. Use functional component with hooks
-3. Define PropTypes for type checking
-4. Export the component as default
-5. Add data-testid attributes for acceptance testing
+1. Create the component at `src/{subdirectory}/{ComponentName}.svelte` (PascalCase).
+2. Declare props with the `$props()` rune; local state with `$state`, derived values with `$derived`.
+3. Pull user-facing strings from `content/en.json` — no hardcoded copy.
+4. Style with Tailwind utility classes backed by `design-system/` tokens — no raw colour/spacing values.
+5. Add `data-testid` attributes for any element acceptance tests interact with.
+6. Keep business logic out of the component — put pure logic in `core/` and import it.
 
 ## Template
 
-```jsx
-// src/components/{directory}/{ComponentName}.jsx
+```svelte
+<!-- src/{subdirectory}/{ComponentName}.svelte -->
+<script>
+  import content from '../content/en.json'
+  // import { createThing } from '../core/thing.js'  // logic lives in core/
 
-import { useState } from 'react';
-import PropTypes from 'prop-types';
+  let { label, count = 0 } = $props()
+  let internal = $state(count)
+  const doubled = $derived(internal * 2)
 
-function {ComponentName}({ prop1, prop2 }) {
-  // Component logic here
+  const handleClick = () => (internal += 1)
+</script>
 
-  return (
-    <div data-testid="{component-name}">
-      {/* Component content */}
-    </div>
-  );
-}
-
-{ComponentName}.propTypes = {
-  prop1: PropTypes.string.isRequired,
-  prop2: PropTypes.number
-};
-
-{ComponentName}.defaultProps = {
-  prop2: 0
-};
-
-export default {ComponentName};
+<section data-testid="{component-name}" class="rounded-lg p-4">
+  <h2>{content.{componentName}.title}</h2>
+  <button data-testid="{component-name}-button" onclick={handleClick}>
+    {label} ({doubled})
+  </button>
+</section>
 ```
 
-## Naming Conventions
+## Conventions
 
-- Component files: PascalCase (`StepEditor.jsx`)
-- Test IDs: kebab-case (`data-testid="step-editor"`)
-- CSS classes: kebab-case with BEM (`step-editor__input`)
+- Component files: `PascalCase.svelte`
+- Test ids: kebab-case (`data-testid="theme-toggle"`)
+- Events: Svelte 5 `onclick={handler}` (not `on:click`)
+- Reactivity: runes (`$state`, `$derived`, `$effect`) — never the legacy store API
 
-## Test ID Guidelines
-
-Add `data-testid` attributes for elements that acceptance tests need to interact with:
-
-```jsx
-<button data-testid="add-step-button">Add Step</button>
-<input data-testid="step-name-input" />
-<div data-testid="metrics-dashboard">...</div>
-```
-
-## Integration with Acceptance Tests
-
-Components should be designed to support acceptance testing:
+## Acceptance-test hook
 
 ```javascript
-// In step definitions
-When('I click the add step button', async function () {
-  const button = await this.page.$('[data-testid="add-step-button"]');
-  await button.click();
-});
-
-Then('I should see the step editor', async function () {
-  const editor = await this.page.$('[data-testid="step-editor"]');
-  expect(editor).to.exist;
-});
+// features/step-definitions/*.steps.js
+When('I click the toggle', async function () {
+  await this.page.click('[data-testid="theme-toggle-button"]')
+})
 ```

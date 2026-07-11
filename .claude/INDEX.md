@@ -20,7 +20,7 @@ This is a **quality-infrastructure template** for Svelte 5 applications. The app
 
 | Need | Go to |
 |------|-------|
-| Code standards | [rules/javascript-react.md](rules/javascript-react.md) |
+| Code standards | [rules/javascript-svelte.md](rules/javascript-svelte.md) |
 | TDD workflow | [rules/atdd-workflow.md](rules/atdd-workflow.md) |
 | Quality gates | [rules/quality-verification.md](rules/quality-verification.md) |
 | Testing guide | [rules/testing.md](rules/testing.md) |

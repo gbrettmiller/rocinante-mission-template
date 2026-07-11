@@ -1,277 +1,118 @@
 # Feature File Review Checklist
 
-**Use this checklist when reviewing Gherkin feature files before implementation.**
+**Use when reviewing Gherkin feature files before implementation.**
 
 ---
 
-## 📋 Feature File Structure
-
-### Feature Header
+## Structure
 
 - [ ] Feature name clearly describes the capability
-- [ ] User story included (As a... I want... So that...)
-- [ ] User story captures who, what, and why
-- [ ] Benefit is clear and measurable
+- [ ] User story present: *As a… I want… So that…* (who, what, why)
+- [ ] Benefit is clear
 
-**Good example:**
+**Good:**
 ```gherkin
-Feature: Calculate flow efficiency
-  As a team lead
-  I want to see my team's flow efficiency
-  So that I can identify improvement opportunities
+Feature: Toggle colour theme
+  As a user
+  I want to switch between light and dark themes
+  So that the app is comfortable to read in any lighting
 ```
 
-**Bad example:**
+**Bad:**
 ```gherkin
-Feature: Metrics
-  To see metrics
+Feature: Theme
+  To change theme
 ```
 
----
+## Scenarios
 
-## 🎯 Scenarios
+- [ ] At least one complete happy-path scenario
+- [ ] Key edge cases covered (empty state, invalid input, boundaries, errors)
+- [ ] Expected behaviour is explicit
 
-### Happy Path
+## Step Quality
 
-- [ ] At least one happy path scenario included
-- [ ] Happy path scenario is complete
-- [ ] Expected behavior is clear
+- [ ] Steps written from the user's perspective, no implementation detail
+- [ ] Steps are atomic and reusable
+- [ ] Proper Given (setup) / When (action) / Then (outcome)
 
-### Edge Cases
-
-- [ ] Key edge cases covered
-- [ ] Error conditions handled
-- [ ] Boundary conditions tested
-
-**Examples of edge cases to consider:**
-- Empty data
-- Zero values
-- Maximum values
-- Invalid input
-- Network errors (if applicable)
-
----
-
-## ✍️ Step Quality
-
-### Step Writing
-
-- [ ] Steps written from user's perspective
-- [ ] No implementation details in steps
-- [ ] Steps are atomic and focused
-- [ ] Steps are reusable across scenarios
-- [ ] No UI element references (buttons, inputs) unless necessary
-
-**Good example:**
+**Good:**
 ```gherkin
-When I add a step with process time 60 minutes
+When I toggle the theme
+Then the theme should be "dark"
 ```
 
-**Bad example:**
+**Bad:**
 ```gherkin
-When I click the #add-step-button and type "60" into the process-time-input field
+When I click the #theme-btn and read localStorage
 ```
 
-### Gherkin Keywords
+## Language & Clarity
 
-- [ ] Proper use of Given/When/Then
-  - **Given** - Setup/preconditions
-  - **When** - Action/event
-  - **Then** - Expected outcome
-- [ ] No misuse of keywords
+- [ ] Reads like plain English; understandable without technical knowledge
+- [ ] Concrete values, not "some" / "a few"
+- [ ] Quantifiable, verifiable assertions
 
----
+**Good:** `Then the theme should be "dark"`
+**Bad:** `Then the theme should look right`
 
-## 📊 Data Tables
+## Independence
 
-### Table Structure
-
-- [ ] Tables used for complex data
-- [ ] Column headers are clear
-- [ ] Data is realistic
-- [ ] All required fields included
-
-**Example:**
-```gherkin
-Given a value stream with the following steps:
-  | name        | processTime | leadTime | %C&A |
-  | Development | 60          | 240      | 95   |
-  | Testing     | 30          | 120      | 90   |
-```
-
----
-
-## 🏷️ Tags (If Used)
-
-- [ ] Appropriate tags applied
-  - `@wip` - Work in progress
-  - `@smoke` - Critical path tests
-  - `@slow` - Performance-intensive tests
-- [ ] Tags are consistent with project conventions
-
----
-
-## 📝 Language and Clarity
-
-### Readability
-
-- [ ] Scenarios read like English
-- [ ] No jargon or acronyms (unless domain-specific)
-- [ ] Stakeholders can understand without technical knowledge
-- [ ] Grammar and spelling correct
-
-### Specificity
-
-- [ ] Concrete values used (not "some", "a few")
-- [ ] Quantifiable assertions
-- [ ] No ambiguous terms
-
-**Good example:**
-```gherkin
-Then the flow efficiency should be 25%
-```
-
-**Bad example:**
-```gherkin
-Then the flow efficiency should be good
-```
-
----
-
-## 🔄 Scenario Independence
-
-- [ ] Each scenario can run independently
-- [ ] No dependencies between scenarios
-- [ ] Background section used for common setup
+- [ ] Each scenario runs independently
+- [ ] `Background` used for common setup
 - [ ] Clean state between scenarios
 
----
+## Testability
 
-## ✅ Acceptance Criteria
-
-### Completeness
-
-- [ ] All acceptance criteria covered
-- [ ] Definition of "done" is clear
-- [ ] Success conditions explicit
-
-### Testability
-
-- [ ] All scenarios are testable
-- [ ] Expected results are verifiable
+- [ ] Every scenario is testable and its outcome verifiable
 - [ ] No untestable requirements
 
 ---
 
-## 🚨 Red Flags
+## Red Flags
 
-Watch out for these issues:
-
-❌ Scenarios testing implementation instead of behavior
-❌ Too many scenarios (may need to split feature)
-❌ Vague or ambiguous language
-❌ Missing edge cases
-❌ UI-dependent steps (fragile tests)
-❌ No Background section when setup is repeated
-❌ Scenarios that are too long (>10 steps)
+❌ Testing implementation instead of behaviour ❌ Vague language ❌ Missing edge cases ❌ UI-selector-dependent steps (fragile) ❌ Scenarios > ~10 steps ❌ No `Background` when setup repeats
 
 ---
 
-## 📋 Review Process
+## Example: before → after
 
-### 1. Initial Review
-
-- [ ] Read through entire feature file
-- [ ] Understand the feature's purpose
-- [ ] Identify any confusion or questions
-
-### 2. Detailed Review
-
-- [ ] Check each item in this checklist
-- [ ] Note any issues or suggestions
-- [ ] Consider alternative scenarios
-
-### 3. Approval
-
-- [ ] All checklist items pass
-- [ ] Feature aligns with project goals
-- [ ] Stakeholders agree on behavior
-- [ ] **Give explicit approval before implementation begins**
-
----
-
-## 💬 Providing Feedback
-
-### Good Feedback
-
-✅ "The scenario 'Add step with invalid data' should test what happens when lead time < process time"
-✅ "Consider adding a scenario for zero values"
-✅ "The step 'When I save the step' should be 'When I add a step named "Development"' for clarity"
-
-### Poor Feedback
-
-❌ "This is wrong"
-❌ "I don't like this"
-❌ "Fix it"
-
----
-
-## 🔗 Example Review
-
-### Before Approval
-
+**Before**
 ```gherkin
-Feature: Add step
-  Scenario: Add step
-    When I add a step
+Feature: Toggle
+  Scenario: Toggle
+    When I toggle
     Then it works
 ```
+Issues: no user story, vague scenario, no concrete outcome — what does "works" mean?
 
-**Issues:**
-- No user story
-- Scenario too vague
-- No concrete values
-- What does "works" mean?
-
-### After Revision
-
+**After**
 ```gherkin
-Feature: Add step to value stream map
-  As a VSM creator
-  I want to add steps to my value stream
-  So that I can visualize my process flow
+Feature: Toggle colour theme
+  As a user
+  I want to switch between light and dark themes
+  So that the app is comfortable in any lighting
 
-  Scenario: Add a development step successfully
-    Given I have an empty value stream map
-    When I add a step with the following details:
-      | field       | value       |
-      | name        | Development |
-      | processTime | 60          |
-      | leadTime    | 240         |
-    Then the VSM should contain 1 step
-    And the step "Development" should be visible in the canvas
+  Background:
+    Given the app is open with the default dark theme
 
-  Scenario: Reject step with invalid lead time
-    Given I have an empty value stream map
-    When I try to add a step with process time 100 and lead time 50
-    Then I should see an error "Lead time must be >= process time"
-    And the step should not be added
+  Scenario: Switch to light theme
+    When I toggle the theme
+    Then the theme should be "light"
+    And my choice should persist after a page reload
+
+  Scenario: Respect OS preference on first visit
+    Given I have no saved theme preference
+    And my operating system prefers light mode
+    When I open the app
+    Then the theme should be "light"
 ```
 
-**Improvements:**
-- Added user story
-- Concrete scenarios with specific values
-- Clear expected outcomes
-- Edge case coverage
-
 ---
 
-## Related Documentation
+## Related
 
-- [ATDD Workflow](../rules/atdd-workflow.md) - Complete ATDD process
-- [Testing Rules](../rules/testing.md) - Testing strategy
-- [Scenario Guidelines](../rules/atdd-workflow.md#scenario-guidelines) - Writing good scenarios
+- [ATDD Workflow](../rules/atdd-workflow.md)
+- [Testing Rules](../rules/testing.md)
 
----
-
-**Remember:** Feature files are living documentation. They must be clear, complete, and approved before any implementation begins.
+**Remember:** feature files are living documentation — clear, complete, and approved before implementation.

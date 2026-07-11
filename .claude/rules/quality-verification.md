@@ -32,7 +32,7 @@ pnpm build
 - No import/export errors
 - No missing dependencies
 - Code can be bundled for production
-- No TypeScript-like errors (we use PropTypes for runtime checks)
+- No unresolved imports or module-resolution errors
 
 **Expected result:** Build completes successfully, dist/ folder created
 

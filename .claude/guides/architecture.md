@@ -153,6 +153,5 @@ A single utils directory collapses distinctions that matter: copy changes on a d
 ## Related Documentation
 
 - [Project Structure](project-structure.md) — directory layout
-- [Workflows](workflows.md) — common development procedures
 - [Testing Rules](../rules/testing.md) — testing guidelines
 - [Quality Verification](../rules/quality-verification.md) — mandatory quality gates

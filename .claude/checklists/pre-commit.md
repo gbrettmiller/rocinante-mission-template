@@ -55,10 +55,10 @@ pnpm lint
 ### Code Style
 
 - [ ] No ES6 classes (use factory functions only)
-- [ ] All React components are functional (no class components)
-- [ ] PropTypes defined on all components
+- [ ] Svelte components use runes (`$state`/`$derived`/`$effect`), not the legacy store API
+- [ ] Props declared via `$props()`; no business logic in components (it lives in `core/`)
 - [ ] Event handlers prefixed with `handle` (e.g., `handleClick`)
-- [ ] Factory functions prefixed with `create` (e.g., `createStep`)
+- [ ] Factory functions prefixed with `create` (e.g., `createTheme`)
 
 ### Clean Code
 
@@ -115,9 +115,9 @@ pnpm lint
 
 **Examples:**
 ```bash
-git commit -m "feat: add flow efficiency calculation"
-git commit -m "fix: correct lead time validation"
-git commit -m "test: add unit tests for metrics"
+git commit -m "feat: add theme toggle"
+git commit -m "fix: correct storage fallback"
+git commit -m "test: add unit tests for createTheme"
 ```
 
 ---
@@ -128,7 +128,7 @@ git commit -m "test: add unit tests for metrics"
 ❌ Leaving debugging code in
 ❌ Committing secrets or credentials
 ❌ Using ES6 classes
-❌ Missing PropTypes on components
+❌ Business logic inside components (belongs in `core/`)
 ❌ Skipping tests for "small changes"
 ❌ Commented-out code
 
@@ -157,7 +157,7 @@ git push origin <branch-name>
 ## Related Documentation
 
 - [Quality Verification Rules](../rules/quality-verification.md) - Detailed quality gate info
-- [JavaScript/React Rules](../rules/javascript-react.md) - Code style standards
+- [JavaScript & Svelte Rules](../rules/javascript-svelte.md) - Code style standards
 - [ATDD Workflow](../rules/atdd-workflow.md) - Test-first process
 
 ---

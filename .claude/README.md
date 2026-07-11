@@ -1,116 +1,53 @@
 # Claude Development Rules
 
-This directory contains development rules and guidelines for the VSM Workshop project. These rules ensure code quality, consistency, and adherence to best practices.
+Development rules and guidelines for projects built on this Svelte 5 template. They keep code quality, consistency, and conventions stable across contributors — human or agent.
 
-## Rule Files
+## Rule files
 
-### Core Rules (Read These First)
+### Core (read first)
 
-1. **[quality-verification.md](rules/quality-verification.md)** - **CRITICAL**
-   - Mandatory quality checks after every change
-   - Must run: `pnpm test && pnpm build && pnpm lint`
-   - Pre-commit checklist
+1. **[quality-verification.md](rules/quality-verification.md)** — mandatory `pnpm test && pnpm build && pnpm lint` after every change; pre-commit checklist.
+2. **[javascript-svelte.md](rules/javascript-svelte.md)** — functional style (no classes), Svelte 5 runes, formatting, factory-function pattern.
+3. **[atdd-workflow.md](rules/atdd-workflow.md)** — test-first development, feature-file approval, Red-Green-Refactor.
 
-2. **[javascript-react.md](rules/javascript-react.md)** - **CRITICAL**
-   - Functional programming style (NO classes)
-   - React component patterns
-   - Code formatting standards
-   - Factory function patterns
+### Testing and UI
 
-3. **[atdd-workflow.md](rules/atdd-workflow.md)** - **CRITICAL**
-   - Test-first development (TDD/ATDD)
-   - Feature file creation and approval
-   - Red-Green-Refactor cycle
+4. **[testing.md](rules/testing.md)** — testing pyramid, Vitest / Playwright / Cucumber patterns.
+5. **[ui-patterns.md](rules/ui-patterns.md)** — Tailwind v4 usage, tokens, component patterns, accessibility.
 
-### Domain and Testing Rules
+Full topic index: [rules/_INDEX.md](rules/_INDEX.md).
 
-4. **[testing.md](rules/testing.md)**
-   - Testing pyramid (Acceptance → Integration → Unit)
-   - Vitest, Playwright, Cucumber patterns
-   - Store mocking and test data builders
+## Quick reference
 
-5. **[vsm-domain.md](rules/vsm-domain.md)**
-   - VSM domain concepts and terminology
-   - Data structures and validation
-   - Time units and metric calculations
-
-6. **[ui-patterns.md](rules/ui-patterns.md)**
-   - Tailwind CSS usage
-   - React Flow styling
-   - Component patterns and accessibility
-
-## Quick Reference
-
-### Functional Style
-
+### Functional style
 ```javascript
-// ✅ GOOD - Factory function
-export const createService = () => {
-  let state = {}
-  const doSomething = () => { /* ... */ }
-  return { doSomething }
-}
-
-// ❌ BAD - Never use classes
-export class Service {
-  constructor() { this.state = {} }
-  doSomething() { /* ... */ }
-}
+// ✅ factory function
+export const createService = (deps) => ({ doSomething: () => {} })
+// ❌ never a class
+export class Service {}
 ```
 
-### Quality Verification
-
+### Quality gate (after every change)
 ```bash
-# Run after EVERY change
 pnpm test && pnpm build && pnpm lint
 ```
 
-### Test-First Development
-
-1. Write feature file (Gherkin)
-2. Get approval
-3. Write failing tests
-4. Write minimal code to pass
-5. Refactor
-6. Verify quality (test + build + lint)
+### Test-first
+Feature file (Gherkin) → approval → failing tests → minimal code → refactor → quality gate.
 
 ## Skills
 
-The `.claude/skills/` directory contains reusable workflows:
+`.claude/skills/` ships two workflows (feature planning and TDD implementation come from your global toolchain):
 
-- `new-feature.md` - Create new feature with ATDD
-- `new-component.md` - Add React component
-- `add-metric.md` - Add VSM metric calculation
-- `new-process-step.md` - Add VSM step type
-- `run-simulation.md` - Run simulation workflow
-- `implement-feature.md` - Implement approved feature
+- `new-component/` — add a Svelte 5 component
+- `semgrep-analyze/` — security & code-quality scan
+
+See [skills/_GUIDE.md](skills/_GUIDE.md).
 
 ## Enforcement
 
-These rules are **MANDATORY**. All code must:
-
-✅ Use functional programming (no classes)
-✅ Pass all tests (`pnpm test`)
-✅ Build successfully (`pnpm build`)
-✅ Pass lint (`pnpm lint`)
-✅ Follow test-first development
-✅ Use PropTypes for type checking
-✅ Include data-testid for testing
-
-Violations of these rules should be caught in code review and CI/CD pipelines.
-
-## Contributing
-
-When updating rules:
-
-1. Make changes to rule files
-2. Update main `CLAUDE.md` if needed
-3. Update this README if adding new rules
-4. Run quality checks: `pnpm test && pnpm build && pnpm lint`
-5. Get team approval for rule changes
+All code must: use functional style (no classes), pass `pnpm test`, build with `pnpm build`, pass `pnpm lint`, follow test-first, and add `data-testid` on elements acceptance tests touch.
 
 ## Questions?
 
-- Check the main [CLAUDE.md](../CLAUDE.md) for comprehensive guide
-- Review specific rule files for detailed guidance
-- Ask the team for clarification on ambiguous cases
+Start with the main [CLAUDE.md](../CLAUDE.md) or the specific rule file.

@@ -2,111 +2,75 @@
 
 ## Test-First Development (TDD)
 
-**Tests must always be written before implementation code.**
+**Tests are written before implementation.**
 
-When implementing any feature or bug fix:
-1. Write the failing test(s) first
-2. Verify the test fails for the expected reason
-3. Write the minimum code to make the test pass
-4. Refactor while keeping tests green
+1. Write the failing test(s) first.
+2. Verify they fail for the expected reason.
+3. Write the minimum code to pass.
+4. Refactor while keeping tests green.
 
-This applies to:
-- **Acceptance tests** - Write feature files before any implementation
-- **Unit tests** - Write test cases before implementing functions
-- **Integration tests** - Write tests before wiring components together
+Applies to acceptance tests (feature files first), unit tests, and integration tests.
 
 ## Testing Pyramid
 
-1. **Acceptance Tests** (Cucumber) - User-facing behavior
-2. **Integration Tests** - Component interactions
-3. **Unit Tests** - Utility functions and calculations
-
-## Acceptance Tests (ATDD)
-
-Acceptance tests are the primary driver of development. See `atdd-workflow.md` for detailed guidelines.
-
-### Structure
-
-```
-features/
-├── builder/           # VSM builder features
-├── visualization/     # Map display features
-├── simulation/        # Simulation features
-└── step-definitions/  # Cucumber step definitions
-```
-
-### Running Acceptance Tests
-
-```bash
-# Run all acceptance tests
-pnpm test:acceptance
-
-# Run specific feature
-pnpm test:acceptance -- features/builder/add-step.feature
-
-# Watch mode
-pnpm test:acceptance --watch
-```
+1. **Acceptance** (Cucumber) — user-facing behaviour. See [atdd-workflow.md](atdd-workflow.md).
+2. **Integration** — how modules work together (e.g. a component consuming `core/` + `services/`).
+3. **Unit** (Vitest) — pure functions in `core/` and `services/`.
 
 ## Unit Tests
 
-Unit tests cover utility functions, calculations, and business logic.
-
-### Organization
+Cover pure logic and utilities. Organize tests to mirror the layer under test — keep them in `tests/`, not inside `src/`.
 
 ```
 tests/
 ├── unit/
-│   ├── calculations/
-│   │   ├── flowEfficiency.test.js
-│   │   └── metrics.test.js
-│   └── simulation/
-│       └── simulateTick.test.js
-└── integration/
-    └── vsmStore.test.js
+│   ├── core/
+│   │   └── theme.test.js       # tests core/theme.js
+│   └── services/
+│       └── api.test.js         # tests services/api.js
+└── e2e/
+    └── app.spec.js             # Playwright end-to-end
 ```
 
-### Naming Conventions
+**Naming:** `{moduleName}.test.js` for unit, `{feature}.spec.js` for E2E.
 
-- Test files: `{moduleName}.test.js`
-- Describe blocks: Module or function name
-- It blocks: Start with verb describing behavior
+### Example
 
-See `examples/testing-patterns.md` for naming and calculation examples.
+```javascript
+import { describe, it, expect } from 'vitest'
+import { createTheme } from '../../core/theme.js'
 
-## Integration Tests
+describe('createTheme', () => {
+  it('falls back to OS preference when storage is empty', () => {
+    const theme = createTheme({
+      storage: { getItem: () => null, setItem: () => {} },
+      prefersDark: () => true,
+    })
+    expect(theme.resolve()).toBe('dark')
+  })
+})
+```
 
-Integration tests verify component interactions and store behavior. See `examples/testing-patterns.md`.
+## E2E Tests
 
-## Simulation Testing
-
-Simulations require deterministic testing with controlled inputs. See `examples/testing-patterns.md`.
+Playwright drives the running app to verify user-visible behaviour and (optionally) visual regression against design tokens.
 
 ## Test Commands
 
 ```bash
-# Run all unit tests
-pnpm test
-
-# Run with coverage
-pnpm test:coverage
-
-# Watch mode
-pnpm test --watch
-
-# Run acceptance tests
-pnpm test:acceptance
-
-# Run all tests
-pnpm test:all
+pnpm test             # unit tests
+pnpm test:coverage    # unit tests with coverage
+pnpm test --watch     # watch mode (TDD)
+pnpm test:acceptance  # Cucumber acceptance tests
+pnpm test:e2e         # Playwright
+pnpm test:all         # everything
 ```
 
 ## Coverage Goals
 
-Focus on meaningful coverage:
+Focus on meaningful coverage, not a number:
 
-- Calculations: 90%+
-- Simulation logic: 90%+
-- Utility functions: 80%+
+- `core/` pure logic: 90%+
+- `services/`: 80%+ (mock `fetch`)
 
-Acceptance tests cover user-facing behavior and don't need coverage metrics.
+Acceptance tests cover user-facing behaviour and don't need coverage metrics.

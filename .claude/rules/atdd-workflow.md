@@ -74,22 +74,15 @@ Once a feature file is approved:
 
 ```
 features/
-├── builder/
-│   ├── add-step.feature
-│   ├── edit-step.feature
-│   └── connect-steps.feature
-├── visualization/
-│   ├── display-map.feature
-│   └── metrics-dashboard.feature
-├── simulation/
-│   ├── basic-flow.feature
-│   └── bottleneck-detection.feature
+├── {domain}/
+│   ├── {capability}.feature
+│   └── {capability}.feature
 └── step-definitions/
-    ├── builder.steps.js
-    ├── visualization.steps.js
-    ├── simulation.steps.js
+    ├── {domain}.steps.js
     └── common.steps.js
 ```
+
+Group feature files by domain (whatever your app's domains are), with shared steps in `common.steps.js`.
 
 ## Scenario Guidelines
 
@@ -102,7 +95,7 @@ Write scenarios from the user's perspective with no implementation details. Step
 pnpm test:acceptance
 
 # Run specific feature
-pnpm test:acceptance -- features/builder/add-step.feature
+pnpm test:acceptance -- features/{domain}/{capability}.feature
 
 # Run with tags
 pnpm test:acceptance -- --tags @wip
