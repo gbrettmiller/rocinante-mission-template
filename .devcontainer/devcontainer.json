@@ -1,7 +1,10 @@
 {
   "name": "Rocinante Mission Template",
-  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
-  "postCreateCommand": "sudo corepack enable && pnpm install",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "runArgs": ["--cap-drop=ALL", "--security-opt=no-new-privileges"],
+  "postCreateCommand": "pnpm install",
   "forwardPorts": [5173],
   "portsAttributes": {
     "5173": { "label": "Vite Dev Server", "onAutoForward": "notify" }
