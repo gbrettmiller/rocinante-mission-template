@@ -35,3 +35,8 @@ coverage
 # OS
 .DS_Store
 Thumbs.db
+
+# Generated reports
+playwright-report
+test-results
+reports
